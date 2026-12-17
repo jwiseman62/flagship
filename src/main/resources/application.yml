@@ -15,6 +15,13 @@ spring:
 server:
   port: 8080
 
+flagship:
+  jwt:
+    # Base64-encoded 256-bit key. The default is for local dev only;
+    # set JWT_SECRET in any real environment.
+    secret: ${JWT_SECRET:+k97IlM1Yb2SUCt7j73vCCMbsyTNWpZ8pC9P9b47trA=}
+    expiration: 1h
+
 management:
   endpoints:
     web:

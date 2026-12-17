@@ -11,7 +11,9 @@ import com.flagship.project.ProjectService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -75,6 +77,15 @@ public class FlagService {
                 .orElseGet(() -> configs.save(new FlagConfig(flag, env)));
         config.setEnabled(enabled);
         return toResponse(flag);
+    }
+
+    /** Every active flag's on/off state in one environment, for the SDK. */
+    @Transactional(readOnly = true)
+    public Map<String, Boolean> snapshot(UUID environmentId) {
+        Map<String, Boolean> result = new LinkedHashMap<>();
+        configs.findStatesForEnvironment(environmentId)
+                .forEach(state -> result.put(state.key(), state.enabled()));
+        return result;
     }
 
     private Flag find(UUID projectId, String flagKey) {
