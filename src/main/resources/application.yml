@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: flagship
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/flagship}
+    username: ${DB_USER:flagship}
+    password: ${DB_PASSWORD:flagship}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
